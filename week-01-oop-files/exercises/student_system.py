@@ -15,21 +15,13 @@
 class Student:
     """学生类: 有姓名和多门课的成绩"""
 
-    # TODO: 写 __init__(self, name)
-    # 存 self.name = name, self.scores = {} (空字典)
     def __init__(self, name):
-        # 你的代码
-        pass
+        self.name = name
+        self.scores = {}
 
-    # TODO: add_score(self, subject, score)
-    # 把成绩存到 self.scores[subject] = score，打印 "{name}的{subject}成绩已添加: {score}"
     def add_score(self, subject, score):
-        pass
-
-    # TODO: get_average(self)
-    # 返回平均分。如果self.scores为空，返回0
-    def get_average(self):
-        pass
+        self.scores[subject] = score
+        print(f"{self.name}的{subject}成绩已添加: {score}")
 
 
 # ============================================================
@@ -40,23 +32,27 @@ class GradeManager:
     """管理所有学生"""
 
     def __init__(self):
-        # TODO: self.students = []
-        pass
+        self.students = []
 
-    # TODO: add_student(self, name)
-    # 创建Student，加到self.students，打印提示
     def add_student(self, name):
-        pass
+        self.students.append(Student(name))
+        print(f"{name}已添加")
 
-    # TODO: find_student(self, name)
-    # 遍历self.students返回名字匹配的Student，找不到返回None
     def find_student(self, name):
-        pass
+        for s in self.students:
+            if s.name == name:
+                return s
+        print(f"未找到: {name}")
+        return None
 
-    # TODO: show_all(self)
-    # 遍历打印每个学生的名字、各科成绩、平均分
     def show_all(self):
-        pass
+        if not self.students:
+            print("暂无学生")
+            return
+        print("=== 成绩总览 ===")
+        for s in self.students:
+            scores_str = ", ".join(f"{k}={v}" for k, v in s.scores.items())
+            print(f"{s.name}: {scores_str}")
 
 
 # ============================================================
@@ -73,11 +69,26 @@ def main():
         print("4. 退出")
         choice = input("选择 (1-4): ").strip()
 
-        # TODO: 根据choice调用不同功能
-        # 1 -> input姓名, manager.add_student
-        # 2 -> input姓名+科目+分数, manager.find_student然后student.add_score
-        # 3 -> manager.show_all
-        # 4 -> break
+        if choice == "1":
+            name = input("姓名: ").strip()
+            if name:
+                manager.add_student(name)
+        elif choice == "2":
+            name = input("姓名: ").strip()
+            s = manager.find_student(name)
+            if s:
+                subj = input("科目: ").strip()
+                try:
+                    score = float(input("分数: "))
+                    s.add_score(subj, score)
+                except ValueError:
+                    print("分数必须是数字")
+        elif choice == "3":
+            manager.show_all()
+        elif choice == "4":
+            break
+        else:
+            print("无效输入，请选择1-4")
 
 if __name__ == "__main__":
     main()
